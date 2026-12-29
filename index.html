@@ -1,0 +1,15 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ficha de miembro</title>
+<style>body{font:16px system-ui;max-width:460px;margin:auto;padding:16px;background:#f4f6fb;color:#14213d}label{display:block;margin-top:10px}input,select,button{width:100%;box-sizing:border-box;padding:10px;font:inherit}button{margin-top:18px;background:#1f3864;color:#fff;border:0;border-radius:8px}</style>
+<h2>Ficha de miembro</h2><p>Llene sus datos, pulse el botón y envíe el archivo al secretario de la iglesia.</p><div id="c"></div>
+<label>Foto<input type="file" id="foto" accept="image/*"></label><button id="b">Guardar y enviar</button>
+<script>
+const F="Nombre:Nombre y apellidos|Cedula:Cédula (si tiene)|Domicilio:Domicilio|Telefono:Teléfono|Sexo:Sexo:M,F|FechaNac:Fecha de nacimiento|GrupoSanguineo:Grupo sanguíneo|EstadoCivil:Estado civil:Soltero,Casado,Viudo,Divorciado,Unión libre|Ocupacion:Ocupación|NivelAcademico:Nivel académico|FechaConversion:Fecha de conversión|FechaBautismo:Fecha de bautismo|LugarBautismo:Lugar de bautismo|Conyuge:Cónyuge|Hijo1:Hijo 1|Hijo2:Hijo 2|Hijo3:Hijo 3".split("|").map(x=>x.split(":"));
+c.innerHTML=F.map(([k,t,o])=>`<label>${t}${o?`<select id="${k}"><option></option>${o.split(",").map(v=>`<option>${v}</option>`).join("")}</select>`:`<input id="${k}" ${k.startsWith("Fecha")?'type="date"':''}>`}</label>`).join("");
+let img="";
+foto.onchange=()=>{const i=new Image();i.onload=()=>{const s=Math.min(1,600/Math.max(i.width,i.height)),v=document.createElement("canvas");v.width=i.width*s;v.height=i.height*s;v.getContext("2d").drawImage(i,0,0,v.width,v.height);img=v.toDataURL("image/jpeg",.8).split(",")[1]};i.src=URL.createObjectURL(foto.files[0])};
+b.onclick=async()=>{const n=document.getElementById("Nombre").value.trim();if(!n){b.textContent="Escriba su nombre y pulse de nuevo";return}
+const t=F.map(([k])=>k+"="+document.getElementById(k).value.replace(/\n/g," ")).join("\n")+"\nFoto="+img;
+const f=new File([t],"ficha_"+n.replace(/\s+/g,"_")+".txt",{type:"text/plain"});
+if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){}}
+const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;a.click();b.textContent="Archivo guardado: envíelo por WhatsApp"};
+</script></html>
