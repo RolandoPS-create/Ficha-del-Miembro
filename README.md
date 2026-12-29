@@ -13,10 +13,10 @@ NUESTRO COMPROMISO
 - Puede pedir en cualquier momento ver, corregir o borrar sus datos.
 
 LLENARLA ES VOLUNTARIO
-Puede dejar en blanco lo que no desee informar; solo el nombre es necesario.
+Puede dejar en blanco lo que no desee informar; pero sigue siendo importante y relevante su nombre y apellidos, cédula, Dirección, telefono, fecha de bautismo, fecha de Membrecía, Hijos cristianos
 
 CÓMO ENVIARLA
-1. Abra el enlace y llene sus datos. La foto es opcional.
+1. Abra el enlace y llene sus datos. La foto no es opcional.
 2. Pulse "Guardar y enviar".
 3. Envíe el archivo por WhatsApp únicamente al secretario o al pastor.
 
